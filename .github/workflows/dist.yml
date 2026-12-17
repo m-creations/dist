@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
+#
+# Compiles a new version of the dist when a project changed: the
+# archives become assets of a release, the index goes to the branch
+# gh-pages, the state to main. The server of ql.m-creations.net pulls
+# both.
+name: dist
+on:
+  # daily once the redist release below exists:
+  # schedule:
+  #   - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: dist, cancel-in-progress: false }
+env:
+  # release of the redist that packs archives reproducibly
+  REDIST_URL: https://github.com/m-creations/redist/releases/download/2.0.12-mc1/redist-linux.zip
+  REDIST_SHA256: ''
+
+jobs:
+  dist:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: gh-pages, path: releases }
+      - name: Published archives
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p all
+          gh release list --limit 1000 --json tagName --jq '.[].tagName' |
+            while read -r tag; do
+              gh release download "$tag" --pattern '*.tgz' --dir all --skip-existing
+            done
+          for f in all/*.tgz; do
+            [ -e "$f" ] || continue
+            name=$(basename "$f"); project=${name%-*}
+            mkdir -p "releases/archives/$project"
+            mv "$f" "releases/archives/$project/$name"
+          done
+          find releases/archives -name '*.tgz' 2>/dev/null | sort > before.txt
+      - name: redist
+        run: |
+          curl -fsSL -o redist.zip "$REDIST_URL"
+          echo "$REDIST_SHA256  redist.zip" | sha256sum -c
+          unzip -q redist.zip -d tool
+      - name: Compile
+        id: compile
+        run: |
+          set +e
+          REDIST_BIN=$PWD/tool/redist ./build.sh; rc=$?
+          set -e
+          if [ "$rc" -eq 3 ]; then echo "new=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ "$rc" -eq 0 ] || exit "$rc"
+          echo "new=1" >> "$GITHUB_OUTPUT"
+          echo "version=$(sed -n 's/^version: //p' releases/m-creations.txt)" >> "$GITHUB_OUTPUT"
+      - name: Release the new archives
+        if: steps.compile.outputs.new == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          find releases/archives -name '*.tgz' | sort > after.txt
+          comm -13 before.txt after.txt > new.txt
+          gh release create "${{ steps.compile.outputs.version }}" \
+            --title "${{ steps.compile.outputs.version }}" --notes "" \
+            $(cat new.txt)
+      - name: Publish the index
+        if: steps.compile.outputs.new == '1'
+        run: |
+          cd releases
+          git add -- . ':!archives'
+          git -c user.name=dist -c user.email=dist@users.noreply.github.com \
+            commit -qm "dist ${{ steps.compile.outputs.version }}"
+          git push
+      - name: Commit the state
+        if: steps.compile.outputs.new == '1'
+        run: |
+          git add distinfo.sexp distinfo
+          git -c user.name=dist -c user.email=dist@users.noreply.github.com \
+            commit -qm "State of dist ${{ steps.compile.outputs.version }}"
+          git push

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
+#
+# Projects of the dist: name, then the address of the git repository.
+jaysimd             https://github.com/m-creations/jaysimd.git
+schematicl          https://github.com/m-creations/schematicl.git
+tyrannosaurus-regex https://github.com/m-creations/tyrannosaurus-regex.git
+hclo                https://github.com/m-creations/hclo.git
+cl-sesame           https://github.com/m-creations/cl-sesame.git
+perfect-hash        https://github.com/m-creations/perfect-hash.git
+exsimd              https://github.com/m-creations/exsimd.git
+fhirabend           https://github.com/m-creations/fhirabend.git
+postmodern          https://github.com/marijnh/Postmodern.git

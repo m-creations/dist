@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
+#
+sources/
+releases/
+compile.log
+tool/
+before.sums
+after.sums
