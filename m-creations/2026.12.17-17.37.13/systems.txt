@@ -1,0 +1,42 @@
+# project system-file system-name [dependency1..dependencyN]
+cl-sesame cl-sesame cl-sesame cffi jaysimd
+cl-sesame cl-sesame cl-sesame/client cl-sesame hclo
+cl-sesame cl-sesame cl-sesame/provider cl-sesame
+cl-sesame cl-sesame cl-sesame/test cl-sesame cl-sesame/client cl-sesame/provider hu.dwim.stefil
+exsimd exsimd exsimd jaysimd
+exsimd exsimd exsimd/test exsimd hu.dwim.stefil
+fhirabend fhirabend fhirabend cacle cl-migratum cl-migratum.driver.postmodern-postgresql cl-migratum.provider.local-path cl-ppcre cl-ppcre-unicode cl-sesame cl-sesame/provider exsimd hclo jaysimd perfect-hash postmodern schematicl-cql schematicl-fhirprofile schematicl-ucum
+fhirabend fhirabend fhirabend/test fhirabend hu.dwim.stefil
+hclo hclo hclo cl-autowrap
+hclo hclo hclo/test hclo hu.dwim.stefil
+jaysimd jaysimd jaysimd
+jaysimd jaysimd jaysimd/bench jaysimd
+jaysimd jaysimd jaysimd/test cl-postgres hu.dwim.stefil jaysimd
+perfect-hash perfect-hash perfect-hash
+perfect-hash perfect-hash perfect-hash/test hu.dwim.stefil perfect-hash
+postmodern cl-postgres cl-postgres cl-base64 ironclad md5 split-sequence uax-15 usocket
+postmodern cl-postgres cl-postgres/simple-date-tests cl-postgres cl-postgres/tests fiveam simple-date simple-date/postgres-glue
+postmodern cl-postgres cl-postgres/tests cl-postgres fiveam trivial-octet-streams uiop
+postmodern postmodern postmodern alexandria bordeaux-threads cl-postgres closer-mop global-vars s-sql split-sequence uiop
+postmodern postmodern postmodern/tests cl-postgres+local-time cl-postgres/tests fiveam local-time postmodern s-sql/tests simple-date simple-date/postgres-glue
+postmodern s-sql s-sql alexandria cl-postgres
+postmodern s-sql s-sql/tests cl-postgres/tests fiveam postmodern s-sql
+postmodern simple-date simple-date
+postmodern simple-date simple-date/postgres-glue cl-postgres cl-postgres/tests s-sql simple-date
+postmodern simple-date simple-date/tests fiveam simple-date
+schematicl schematicl-cql schematicl-cql schematicl-fhirpath schematicl-tape schematicl-ucum tyrannosaurus-regex
+schematicl schematicl-cql schematicl-cql/test schematicl-cql
+schematicl schematicl-fhirpath schematicl-fhirpath jaysimd schematicl-tape schematicl-ucum tyrannosaurus-regex
+schematicl schematicl-fhirpath schematicl-fhirpath/fhirpathjs schematicl-fhirpath
+schematicl schematicl-fhirpath schematicl-fhirpath/test schematicl-fhirpath
+schematicl schematicl-fhirprofile schematicl-fhirprofile jaysimd schematicl-fhirpath schematicl-tape schematicl-ucum
+schematicl schematicl-fhirprofile schematicl-fhirprofile/test schematicl-fhirprofile
+schematicl schematicl-jsonschema schematicl-jsonschema schematicl-tape
+schematicl schematicl-jsonschema schematicl-jsonschema/benchmark schematicl-jsonschema
+schematicl schematicl-jsonschema schematicl-jsonschema/test cl-ppcre hu.dwim.stefil schematicl-jsonschema
+schematicl schematicl-tape schematicl-tape jaysimd tyrannosaurus-regex
+schematicl schematicl-ucum schematicl-ucum
+schematicl schematicl-ucum schematicl-ucum/test schematicl-ucum
+tyrannosaurus-regex tyrannosaurus-regex tyrannosaurus-regex
+tyrannosaurus-regex tyrannosaurus-regex tyrannosaurus-regex/conformance hu.dwim.stefil tyrannosaurus-regex
+tyrannosaurus-regex tyrannosaurus-regex tyrannosaurus-regex/test hu.dwim.stefil tyrannosaurus-regex

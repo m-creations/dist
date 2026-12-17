@@ -1,0 +1,8 @@
+name: m-creations
+version: 2026.12.17-17.37.13
+system-index-url: http://ql.m-creations.net/m-creations/2026.12.17-17.37.13/systems.txt
+release-index-url: http://ql.m-creations.net/m-creations/2026.12.17-17.37.13/releases.txt
+archive-base-url: http://ql.m-creations.net
+canonical-distinfo-url: http://ql.m-creations.net/m-creations/2026.12.17-17.37.13/m-creations.txt
+distinfo-subscription-url: http://ql.m-creations.net/m-creations.txt
+available-versions-url: http://ql.m-creations.net/m-creations-versions.txt
