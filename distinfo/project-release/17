@@ -1,0 +1,6 @@
+(:id 17
+ :project "postmodern"
+ :version "401e9cfa8f6b0645786dd304fe019a20ee525dbb"
+ :archive-md5 nil
+ :source-sha1 "7e49762ce76a1063370bd798b56173eefeaa4784"
+ :systems (("cl-postgres" :file "cl-postgres.asd" :dependencies ("cl-base64" "ironclad" "md5" "split-sequence" "uax-15" "usocket")) ("cl-postgres/simple-date-tests" :file "cl-postgres.asd" :dependencies ("cl-postgres" "cl-postgres/tests" "fiveam" "simple-date" "simple-date/postgres-glue")) ("cl-postgres/tests" :file "cl-postgres.asd" :dependencies ("cl-postgres" "fiveam" "trivial-octet-streams" "uiop")) ("postmodern" :file "postmodern.asd" :dependencies ("alexandria" "bordeaux-threads" "cl-postgres" "closer-mop" "global-vars" "s-sql" "split-sequence" "uiop")) ("postmodern/tests" :file "postmodern.asd" :dependencies ("cl-postgres+local-time" "cl-postgres/tests" "fiveam" "local-time" "postmodern" "s-sql/tests" "simple-date" "simple-date/postgres-glue")) ("s-sql" :file "s-sql.asd" :dependencies ("alexandria" "cl-postgres")) ("s-sql/tests" :file "s-sql.asd" :dependencies ("cl-postgres/tests" "fiveam" "postmodern" "s-sql")) ("simple-date" :file "simple-date.asd" :dependencies nil) ("simple-date/postgres-glue" :file "simple-date.asd" :dependencies ("cl-postgres" "cl-postgres/tests" "s-sql" "simple-date")) ("simple-date/tests" :file "simple-date.asd" :dependencies ("fiveam" "simple-date"))))

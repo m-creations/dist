@@ -1,0 +1,5 @@
+(:id 8
+ :name "exsimd"
+ :source-directory "exsimd/"
+ :disabled-p nil
+ :sources ((git "https://github.com/m-creations/exsimd.git")))

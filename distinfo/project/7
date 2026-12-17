@@ -1,0 +1,5 @@
+(:id 7
+ :name "perfect-hash"
+ :source-directory "perfect-hash/"
+ :disabled-p nil
+ :sources ((git "https://github.com/m-creations/perfect-hash.git")))

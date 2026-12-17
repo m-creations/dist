@@ -1,0 +1,6 @@
+(:id 12
+ :project "cl-sesame"
+ :version "972d60d621959af2d7e58868e4c18bb16bcb41dc"
+ :archive-md5 nil
+ :source-sha1 "220fb472fa8a714de835735ca1f63afeaed81257"
+ :systems (("cl-sesame" :file "cl-sesame.asd" :dependencies ("cffi" "jaysimd")) ("cl-sesame/client" :file "cl-sesame.asd" :dependencies ("cl-sesame" "hclo")) ("cl-sesame/provider" :file "cl-sesame.asd" :dependencies ("cl-sesame")) ("cl-sesame/test" :file "cl-sesame.asd" :dependencies ("cl-sesame" "cl-sesame/client" "cl-sesame/provider" "hu.dwim.stefil"))))

@@ -1,0 +1,5 @@
+(:id 3
+ :name "schematicl"
+ :source-directory "schematicl/"
+ :disabled-p nil
+ :sources ((git "https://github.com/m-creations/schematicl.git")))

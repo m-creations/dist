@@ -1,0 +1,6 @@
+(:id 18
+ :project "exsimd"
+ :version "1f0683b9fccb0e2ddc5c996aba5d5fed46ce3bd7"
+ :archive-md5 nil
+ :source-sha1 "9b7194c81282257578b33739a4b888364f7f1029"
+ :systems (("exsimd" :file "exsimd.asd" :dependencies ("jaysimd")) ("exsimd/test" :file "exsimd.asd" :dependencies ("exsimd" "hu.dwim.stefil"))))

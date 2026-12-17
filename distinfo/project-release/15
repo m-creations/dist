@@ -1,0 +1,6 @@
+(:id 15
+ :project "jaysimd"
+ :version "86467ce4027d1cde1573eb2a76cda9e962ede92d"
+ :archive-md5 nil
+ :source-sha1 "9ccfb4d2d45204e166bdabd2d324a8de01fb9fe9"
+ :systems (("jaysimd" :file "jaysimd.asd" :dependencies nil) ("jaysimd/bench" :file "jaysimd.asd" :dependencies ("jaysimd")) ("jaysimd/test" :file "jaysimd.asd" :dependencies ("cl-postgres" "hu.dwim.stefil" "jaysimd"))))

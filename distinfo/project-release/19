@@ -1,0 +1,6 @@
+(:id 19
+ :project "fhirabend"
+ :version "badfc35ebb0db57d3642ff35f50d2bbc972d9ef5"
+ :archive-md5 nil
+ :source-sha1 "5ad7cf508edcc26a36c6aafe284ff98299a89d24"
+ :systems (("fhirabend" :file "fhirabend.asd" :dependencies ("cacle" "cl-migratum" "cl-migratum.driver.postmodern-postgresql" "cl-migratum.provider.local-path" "cl-ppcre" "cl-ppcre-unicode" "cl-sesame" "cl-sesame/provider" "exsimd" "hclo" "jaysimd" "perfect-hash" "postmodern" "schematicl-cql" "schematicl-fhirprofile" "schematicl-ucum")) ("fhirabend/test" :file "fhirabend.asd" :dependencies ("fhirabend" "hu.dwim.stefil"))))

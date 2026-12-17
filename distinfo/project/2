@@ -1,0 +1,5 @@
+(:id 2
+ :name "jaysimd"
+ :source-directory "jaysimd/"
+ :disabled-p nil
+ :sources ((git "https://github.com/m-creations/jaysimd.git")))

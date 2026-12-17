@@ -1,0 +1,5 @@
+(:id 10
+ :name "postmodern"
+ :source-directory "postmodern/"
+ :disabled-p nil
+ :sources ((git "https://github.com/marijnh/Postmodern.git")))

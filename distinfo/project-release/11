@@ -1,0 +1,6 @@
+(:id 11
+ :project "perfect-hash"
+ :version "be19fba9a26c19445d75da1ec266171e1dee1421"
+ :archive-md5 nil
+ :source-sha1 "df61693a38cc0cfb1a5dfc686dffc8fcce405cbe"
+ :systems (("perfect-hash" :file "perfect-hash.asd" :dependencies nil) ("perfect-hash/test" :file "perfect-hash.asd" :dependencies ("hu.dwim.stefil" "perfect-hash"))))

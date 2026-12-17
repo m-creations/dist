@@ -1,0 +1,6 @@
+(:id 13
+ :project "hclo"
+ :version "2f94ab5664a349f64b3c2bc6d417276c005971d4"
+ :archive-md5 nil
+ :source-sha1 "419b64881e5c8a781daaa817b01e4d9f66d3c00d"
+ :systems (("hclo" :file "hclo.asd" :dependencies ("cl-autowrap")) ("hclo/test" :file "hclo.asd" :dependencies ("hclo" "hu.dwim.stefil"))))

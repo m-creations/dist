@@ -1,0 +1,6 @@
+(:id 16
+ :project "tyrannosaurus-regex"
+ :version "2bf385a59ef5228173c1ce16f7ebd2e61f584346"
+ :archive-md5 nil
+ :source-sha1 "d194ddd2e97fe07d0ddd0a0c020172b78058d80c"
+ :systems (("tyrannosaurus-regex" :file "tyrannosaurus-regex.asd" :dependencies nil) ("tyrannosaurus-regex/conformance" :file "tyrannosaurus-regex.asd" :dependencies ("hu.dwim.stefil" "tyrannosaurus-regex")) ("tyrannosaurus-regex/test" :file "tyrannosaurus-regex.asd" :dependencies ("hu.dwim.stefil" "tyrannosaurus-regex"))))

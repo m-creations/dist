@@ -1,0 +1,1 @@
+(#P".git/" #P".github/" #P".gitignore" #P".gitattributes" #P".svn/" #P".hg/" #P".hgignore" #P".hgtags" #P"CVS/" #P"CVSROOT/" #P"_darcs/" #P".travis.yml" #P"{APPNAME}.asd" #P"/debian/" #P"/unused/" #P"/external/cffi.darcs/" #P"/external/lift.darcs/" #P"/sav/" #P"/1580-frozen/" #P"/Code/fset" #P"/Outdated Demos/" #P"jenkins/" #P"_build/" #P"ext/rt/" #P"asd-generator-data.asd")

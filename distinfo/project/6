@@ -1,0 +1,5 @@
+(:id 6
+ :name "cl-sesame"
+ :source-directory "cl-sesame/"
+ :disabled-p nil
+ :sources ((git "https://github.com/m-creations/cl-sesame.git")))

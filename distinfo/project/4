@@ -1,0 +1,5 @@
+(:id 4
+ :name "tyrannosaurus-regex"
+ :source-directory "tyrannosaurus-regex/"
+ :disabled-p nil
+ :sources ((git "https://github.com/m-creations/tyrannosaurus-regex.git")))

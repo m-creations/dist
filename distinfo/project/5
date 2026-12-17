@@ -1,0 +1,5 @@
+(:id 5
+ :name "hclo"
+ :source-directory "hclo/"
+ :disabled-p nil
+ :sources ((git "https://github.com/m-creations/hclo.git")))
