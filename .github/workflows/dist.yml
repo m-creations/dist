@@ -7,16 +7,20 @@
 # both.
 name: dist
 on:
-  # daily once the redist release below exists:
+  # daily once every project of projects.txt is on GitHub:
   # schedule:
   #   - cron: '23 3 * * *'
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: dist, cancel-in-progress: false }
 env:
-  # release of the redist that packs archives reproducibly
-  REDIST_URL: https://github.com/m-creations/redist/releases/download/2.0.12-mc1/redist-linux.zip
-  REDIST_SHA256: ''
+  SBCL_VERSION: "2.6.7"
+  # a fixed Quicklisp dist: the libraries redist packs with stay the same
+  QUICKLISP_DIST: "2026-11-29"
+  # redist with reproducible archives, run from its source
+  REDIST_REPOSITORY: https://codeberg.org/darabi/redist.git
+  REDIST_BRANCH: reproducible-archives
+  REDIST_COMMIT: 62cb472c1a922d93076146096d972105ca6205ff
 
 jobs:
   dist:
@@ -40,16 +44,24 @@ jobs:
             mv "$f" "releases/archives/$project/$name"
           done
           find releases/archives -name '*.tgz' 2>/dev/null | sort > before.txt
-      - name: redist
+      - name: SBCL, Quicklisp and redist
         run: |
-          curl -fsSL -o redist.zip "$REDIST_URL"
-          echo "$REDIST_SHA256  redist.zip" | sha256sum -c
-          unzip -q redist.zip -d tool
+          curl -fsSL -o "$RUNNER_TEMP/sbcl.tar.bz2" \
+            "https://downloads.sourceforge.net/project/sbcl/sbcl/$SBCL_VERSION/sbcl-$SBCL_VERSION-x86-64-linux-binary.tar.bz2"
+          tar -xjf "$RUNNER_TEMP/sbcl.tar.bz2" -C "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP/sbcl-$SBCL_VERSION-x86-64-linux" && sudo sh install.sh > /dev/null)
+          curl -fsSL -o "$RUNNER_TEMP/quicklisp.lisp" https://beta.quicklisp.org/quicklisp.lisp
+          sbcl --noinform --no-userinit --non-interactive --load "$RUNNER_TEMP/quicklisp.lisp" \
+            --eval "(quicklisp-quickstart:install :dist-url \"http://beta.quicklisp.org/dist/quicklisp/$QUICKLISP_DIST/distinfo.txt\")" > /dev/null
+          git clone -q --branch "$REDIST_BRANCH" "$REDIST_REPOSITORY" tool/redist
+          git -C tool/redist checkout -q "$REDIST_COMMIT"
+          # loads and compiles redist once
+          REDIST_SOURCE=tool/redist ./redist.sh help > /dev/null
       - name: Compile
         id: compile
         run: |
           set +e
-          REDIST_BIN=$PWD/tool/redist ./build.sh; rc=$?
+          REDIST_BIN=$PWD/redist.sh REDIST_SOURCE=$PWD/tool/redist ./build.sh; rc=$?
           set -e
           if [ "$rc" -eq 3 ]; then echo "new=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           [ "$rc" -eq 0 ] || exit "$rc"

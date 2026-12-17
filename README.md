@@ -31,7 +31,11 @@ dist m-creations https://ql.m-creations.net/m-creations.txt
 - The server `ql.m-creations.net` runs `pull.sh` from a timer: it
   downloads the new archives, then updates its checkout of `gh-pages`.
 
+The workflow runs redist from its source (`redist.sh`), at a pinned
+commit of a fork whose archives are reproducible, with SBCL and a
+fixed version of the Quicklisp dist, so that the libraries redist
+packs with do not change between runs.
+
 ## Licence
 
-MIT for the scripts and workflows; see `LICENSES/MIT.txt` and `NOTICE`
-for the templates of redist.
+MIT; see `LICENSES/MIT.txt`.

@@ -4,10 +4,6 @@ Copyright © 2026 m-creations GmbH
 The scripts and workflows of this repository are published under the
 MIT licence; its text is in LICENSES/MIT.txt.
 
-Third-party material in this repository, with its licence; the licence
-texts are in LICENSES/, named by their SPDX identifiers.
-
-redist, https://codeberg.org/shirakumo/redist
-  Used in:   template/ (HTML templates of the dist pages, unchanged)
-  Copyright: Copyright (c) 2020 Yukari Hafner
-  Licence:   Zlib
+The repository contains no third-party material. The dist is built
+with redist (https://codeberg.org/shirakumo/redist, Zlib), which the
+workflow fetches at build time.

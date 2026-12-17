@@ -3,13 +3,6 @@
 
 version = 1
 
-# HTML templates of redist (https://codeberg.org/shirakumo/redist), unchanged
-[[annotations]]
-path = "template/**"
-precedence = "override"
-SPDX-FileCopyrightText = "2020 Yukari Hafner"
-SPDX-License-Identifier = "Zlib"
-
 # NOTICE quotes the copyright of third-party material; it is not its own
 [[annotations]]
 path = "NOTICE"
